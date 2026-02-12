@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CG Mega Viva Prep (100 Q&A)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #1a1a1a; max-width: 950px; margin: 20px auto; padding: 20px; }
+        .container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        h1 { color: #1e3a8a; text-align: center; margin-bottom: 10px; }
+        p.subtitle { text-align: center; color: #64748b; margin-bottom: 30px; }
+        .controls { display: flex; gap: 15px; justify-content: center; margin-bottom: 40px; background: #f8fafc; padding: 20px; border-radius: 12px; }
+        select { padding: 12px; border-radius: 8px; border: 2px solid #cbd5e1; font-size: 16px; outline: none; flex-grow: 1; cursor: pointer; }
+        button.generate-btn { padding: 12px 30px; background-color: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+        button.generate-btn:hover { background-color: #1d4ed8; transform: scale(1.02); }
+        .question-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 15px; transition: 0.2s; }
+        .question-box:hover { border-color: #3b82f6; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .question-text { font-size: 1.1em; font-weight: 600; color: #1e293b; margin-bottom: 12px; display: flex; align-items: flex-start; }
+        .q-num { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 4px; margin-right: 12px; font-size: 0.9em; }
+        .answer-text { display: none; margin-top: 15px; padding: 18px; background: #f1f5f9; border-radius: 8px; border-left: 5px solid #2563eb; color: #334155; line-height: 1.6; }
+        .show-btn { background: #64748b; color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85em; transition: 0.2s; }
+        .show-btn.active { background: #059669; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Computer Graphics Oral Prep</h1>
+    <p class="subtitle">Designed by Prof. Rahul M. Samant | HOD-IT, NBNSTIC.</p>
+    
+    <div class="controls">
+        <select id="topicSelect">
+            <option value="0">Module 1: Intro to CG & OpenGL Basics</option>
+            <option value="1">Module 2: Rasterization & Clipping</option>
+            <option value="2">Module 3: Transformations & Projections</option>
+            <option value="3">Module 4: Shading & Hidden Surfaces</option>
+            <option value="4">Module 5: Curves, Fractals & Animation</option>
+        </select>
+        <button class="generate-btn" onclick="generateQuiz()">Start</button>
+    </div>
+
+    <div id="displayArea"></div>
+</div>
+
+<script>
+const data = [
+    // TOPIC 1: Intro & OpenGL (20 Qs)
+    [
+        { q: "What is the role of the Graphics Controller?", a: "It is hardware that converts digital data from the CPU into signals that the display device can understand to produce an image." },
+        { q: "Define 'Pixel Phasing'.", a: "A technique used to smooth out curves and stair-step edges by slightly shifting the electron beam's position." },
+        { q: "What is the difference between glVertex2f and glVertex3i?", a: "glVertex2f takes two float arguments (x, y), while glVertex3i takes three integer arguments (x, y, z)." },
+        { q: "What is a 'Lookup Table' in color systems?", a: "A table that maps index values to actual color intensities, allowing a system with limited memory to display a wider range of colors." },
+        { q: "Explain 'Stochastic Sampling'.", a: "A technique used in ray tracing and anti-aliasing where pixels are sampled at random positions to turn aliasing noise into less noticeable jitter." },
+        { q: "What is the function of glOrtho?", a: "It sets up an orthographic (parallel) projection matrix, defining a box-shaped viewing volume." },
+        { q: "Define 'Scan Conversion'.", a: "The process of digitizing a picture definition given in an application program into a set of pixel-intensity values for storage in the frame buffer." },
+        { q: "What is Interlacing in monitors?", a: "A method where the electron beam refreshes all odd lines first, then all even lines, to reduce flicker without increasing bandwidth." },
+        { q: "What is the purpose of glutMainLoop()?", a: "It enters the GLUT event processing loop, making the application wait for events like mouse clicks or window resizing." },
+        { q: "What is the 'State Machine' nature of OpenGL?", a: "It means OpenGL maintains a set of variables (states) like current color or line width until they are explicitly changed." },
+        { q: "What is OpenGL?", a: "A cross-platform API for 2D/3D graphics rendering." },
+        { q: "Role of Frame Buffer?", a: "Stores pixel intensity values for the screen display." },
+        { q: "What is Double Buffering?", a: "Using two buffers to eliminate screen flickering during animation." },
+        { q: "What are OpenGL Primitives?", a: "Fundamental objects: GL_POINTS, GL_LINES, GL_POLYGON, etc." },
+        { q: "Raster vs Vector graphics?", a: "Raster is pixel-based; Vector is path-based (mathematical)." },
+        { q: "Function of glutInit()?", a: "Initializes GLUT library for window management." },
+        { q: "Define Persistence in CRT.", a: "Time the phosphor continues to emit light after being struck by electrons." },
+        { q: "What is a Pixel?", a: "The smallest unit of a digital image." },
+        { q: "Role of glFlush()?", a: "Forces buffered OpenGL commands to execute immediately." },
+        { q: "Define Refresh Rate.", a: "Number of times the screen image is redrawn per second (Hz)." }
+    ],
+    // TOPIC 2: Rasterization & Clipping (20 Qs)
+    [
+        { q: "Explain the 'Inside-Outside Test'.", a: "Used to determine if a point is within a polygon, usually via the Odd-Even Rule or the Winding Number Rule." },
+        { q: "What is the 'Decision Parameter' in Bresenham's?", a: "A value (usually 'p') used to decide which of the two potential next pixels is closer to the true line path." },
+        { q: "What is the Liang-Barsky line clipping algorithm?", a: "A parametric line-clipping algorithm that uses inequalities to find the range of parameter 'u' where the line is inside the window." },
+        { q: "Explain Weiler-Atherton Polygon Clipping.", a: "A complex clipping algorithm that can handle concave polygons with holes by following boundaries in specific directions." },
+        { q: "What is 'Aliasing'?", a: "The distortion resulting from representing a continuous signal (line/curve) with discrete pixels, causing jaggies." },
+        { q: "What is the purpose of the 'Slope Error' in DDA?", a: "DDA uses the slope to increment coordinates, but cumulative rounding errors can cause the line to drift away from the true path." },
+        { q: "Describe the 'Boundary Fill' algorithm requirement.", a: "It requires a specific boundary color to know when to stop filling." },
+        { q: "What is the 'Edge Table' in Scanline Fill?", a: "A data structure that stores all edges of a polygon, sorted by their minimum Y-coordinate." },
+        { q: "Difference between Sutherland-Hodgeman and Weiler-Atherton?", a: "Sutherland-Hodgeman is simpler but can produce 'extra' lines for concave polygons; Weiler-Atherton handles them correctly." },
+        { q: "What is a 'Seed Point'?", a: "The initial pixel coordinates provided to an area-fill algorithm like Flood Fill." },
+        { q: "What is Aliasing?", a: "Jagged edges on lines due to pixel resolution." },
+        { q: "Bresenham’s vs DDA?", a: "Bresenham is integer-based (faster); DDA uses floating-point (slower)." },
+        { q: "Cohen-Sutherland use?", a: "Clipping lines against a rectangular window using region codes." },
+        { q: "Define Flood Fill.", a: "Fills an area by replacing a target color with a new color." },
+        { q: "Midpoint Circle Algorithm?", a: "Calculates circle points by selecting the pixel closest to the ideal circle path." },
+        { q: "Sutherland-Hodgeman clipping?", a: "Clips a polygon against clip edges sequentially." },
+        { q: "Scanline Fill?", a: "Fills interior pixels of a polygon row by row." },
+        { q: "What is a Bit Mask in clipping?", a: "4-bit code identifying point location relative to the window." },
+        { q: "Anti-aliasing?", a: "Smoothing jaggies using techniques like super-sampling." },
+        { q: "DDA definition?", a: "Digital Differential Analyzer; uses incremental steps for line drawing." }
+    ],
+    // TOPIC 3: Transformations (20 Qs)
+    [
+        { q: "What is a 'Composite Transformation'?", a: "A sequence of transformations (like translate, then rotate, then translate back) combined into a single matrix." },
+        { q: "Explain 'Rigid Body Transformation'.", a: "Transformations that preserve the distance between every pair of points (Translation and Rotation)." },
+        { q: "How is 3D Rotation about the Z-axis similar to 2D Rotation?", a: "The Z-coordinate remains unchanged, and the X and Y coordinates follow the standard 2D rotation formulas." },
+        { q: "What is 'Oblique Projection'?", a: "A parallel projection where the projectors are not perpendicular to the projection plane (e.g., Cavalier and Cabinet projections)." },
+        { q: "Define 'Foreshortening'.", a: "The phenomenon in perspective projection where the length of a line appears shorter depending on its angle to the projection plane." },
+        { q: "What is 'Uniform Scaling'?", a: "Scaling where the scaling factors for X, Y, and Z are all equal (Sx = Sy = Sz)." },
+        { q: "Why use 4x4 Matrices for 3D graphics?", a: "To include translation in the matrix multiplication via homogeneous coordinates, allowing all transforms to be treated uniformly." },
+        { q: "Explain 'Axonometric Projection'.", a: "A type of parallel projection used to create a pictorial drawing of an object, where the object is rotated along one or more axes." },
+        { q: "What is the 'View Reference Point' (VRP)?", a: "The origin of the viewing coordinate system." },
+        { q: "What is 'Differential Scaling'?", a: "Scaling where factors for X and Y are different, resulting in a distorted shape." },
+        { q: "Homogeneous Coordinates?", a: "Representing (x, y) as (xw, yw, w) to enable matrix translation." },
+        { q: "Translation vs Scaling?", a: "Translation moves; Scaling resizes." },
+        { q: "Perspective Projection?", a: "Simulates human vision where distant objects are smaller." },
+        { q: "Parallel Projection?", a: "Preserves proportions; projectors are parallel." },
+        { q: "Define Shearing.", a: "A transform that distorts the shape of an object along an axis." },
+        { q: "What is a Viewport?", a: "The display area where the final image is mapped." },
+        { q: "Rotation definition?", a: "Moving a point in a circular path around a pivot." },
+        { q: "Vanishing Points?", a: "Convergence points of parallel lines in perspective." },
+        { q: "3D Reflection?", a: "Mirroring an object across a 3D plane (XY, YZ, or XZ)." },
+        { q: "Window-to-Viewport map?", a: "The process of mapping world coordinates to screen coordinates." }
+    ],
+    // TOPIC 4: Shading & Hidden Surfaces (20 Qs)
+    [
+        { q: "What is the 'A-Buffer' method?", a: "An extension of Z-buffer that handles transparency and anti-aliasing by storing a list of data for each pixel." },
+        { q: "Explain 'Scan-Line Z-Buffer'.", a: "Combines scanline filling with Z-buffer, only requiring a depth buffer for one scanline at a time to save memory." },
+        { q: "What is the 'Mach Band' effect?", a: "A visual artifact in Gouraud shading where artificial bright or dark lines appear at the boundaries of polygons." },
+        { q: "Describe the 'BSP Tree' algorithm.", a: "Binary Space Partitioning; pre-calculates object visibility by dividing space into a tree structure, useful for static scenes." },
+        { q: "What is 'Radiosity'?", a: "A global illumination model that accounts for the light bouncing off surfaces (diffuse inter-reflection)." },
+        { q: "What is 'Ray Tracing'?", a: "A technique that follows the path of light rays to simulate complex reflections, refractions, and shadows." },
+        { q: "Difference between 'Object-space' and 'Image-space' algorithms?", a: "Object-space compares objects to each other; Image-space compares visibility pixel-by-pixel." },
+        { q: "What is the 'Hidden Line Removal' problem?", a: "The process of determining which edges or parts of edges of a 3D object are obscured by its own surfaces." },
+        { q: "Explain 'Warnock’s Algorithm'.", a: "An area-subdivision algorithm that recursively divides the screen until areas are simple enough to render." },
+        { q: "What is 'Transparency' in shading?", a: "Achieved by blending the color of the current polygon with the color already in the frame buffer based on an 'Alpha' value." },
+        { q: "Z-Buffer algorithm?", a: "Hidden surface removal based on pixel depth." },
+        { q: "Gouraud Shading?", a: "Linear interpolation of color across a polygon." },
+        { q: "Phong Shading?", a: "Interpolation of surface normals for better highlights." },
+        { q: "RGB Model?", a: "Additive color model using Red, Green, and Blue." },
+        { q: "Diffuse Reflection?", a: "Light scattered equally in all directions." },
+        { q: "Back-Face Culling?", a: "Removing non-visible polygons facing away from the camera." },
+        { q: "Specular Highlight?", a: "Bright 'shininess' on objects from direct light reflection." },
+        { q: "Painter's Algorithm?", a: "Drawing from back-to-front to handle depth." },
+        { q: "Ambient Light?", a: "Constant background light in a scene." },
+        { q: "CMYK vs RGB?", a: "CMYK for print (subtractive); RGB for screens (additive)." }
+    ],
+    // TOPIC 5: Curves, Fractals & Animation (20 Qs)
+    [
+        { q: "What is 'Tweening'?", a: "Short for 'in-betweening'; the process of generating intermediate frames between two keyframes." },
+        { q: "Explain 'Inverse Kinematics' (IK).", a: "Determining the joint movements required to place a 'hand' or 'foot' at a specific 3D coordinate." },
+        { q: "What is a 'Hilbert Curve'?", a: "A space-filling fractal curve that visits every point in a square grid." },
+        { q: "Define 'Continuity' (C0, C1, C2) in curves.", a: "C0: connected; C1: matching slopes; C2: matching curvature at joints." },
+        { q: "What is 'Motion Blur'?", a: "An animation effect that simulates the blurring of fast-moving objects, usually by averaging multiple time-samples." },
+        { q: "What is the 'Mandelbrot Set'?", a: "A famous set of complex numbers that forms a fractal when plotted, characterized by infinite complexity." },
+        { q: "Explain 'Shape Interpolation'.", a: "The process of transforming one shape into another by interpolating the positions of corresponding vertices." },
+        { q: "What are 'L-Systems'?", a: "Lindenmayer systems; a mathematical language used to model the growth processes of plants and fractals." },
+        { q: "Define 'Ease-in' and 'Ease-out'.", a: "Techniques where animation starts slowly, speeds up, and then slows down to look more natural." },
+        { q: "What is the 'Convex Hull' property?", a: "A property of Bezier and B-Spline curves where the entire curve is contained within the polygon formed by its control points." },
+        { q: "Bezier Curves?", a: "Curves defined by control points; used in CAD and design." },
+        { q: "What is a Fractal?", a: "A self-similar geometric shape with infinite detail." },
+        { q: "Keyframe Animation?", a: "Defining start and end points of a motion." },
+        { q: "B-Splines?", a: "Curves providing local control over segments." },
+        { q: "Morphing?", a: "Seamlessly transforming one image into another." },
+        { q: "Koch Snowflake?", a: "A fractal built from equilateral triangles." },
+        { q: "Kinematics?", a: "Motion study without considering force." },
+        { q: "Onion Skinning?", a: "Viewing multiple frames at once for timing." },
+        { q: "Local Control?", a: "Adjusting a curve segment without affecting the rest." },
+        { q: "Frame Rate?", a: "Speed of playback (frames per second)." }
+    ]
+];
+
+function generateQuiz() {
+    const topicIdx = document.getElementById('topicSelect').value;
+    const questions = [...data[topicIdx]];
+    const displayArea = document.getElementById('displayArea');
+    
+    // Shuffle and pick 5
+    const selected = questions.sort(() => 0.5 - Math.random()).slice(0, 5);
+    
+    displayArea.innerHTML = "";
+    
+    selected.forEach((item, i) => {
+        const box = document.createElement('div');
+        box.className = 'question-box';
+        box.innerHTML = `
+            <div class="question-text"><span class="q-num">${i+1}</span> ${item.q}</div>
+            <button class="show-btn" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-text">${item.a}</div>
+        `;
+        displayArea.appendChild(box);
+    });
+}
+
+function toggleAnswer(btn) {
+    const ans = btn.nextElementSibling;
+    if (ans.style.display === "block") {
+        ans.style.display = "none";
+        btn.innerHTML = "Show Answer";
+        btn.classList.remove('active');
+    } else {
+        ans.style.display = "block";
+        btn.innerHTML = "Hide Answer";
+        btn.classList.add('active');
+    }
+}
+</script>
+
+</body>
+</html>
